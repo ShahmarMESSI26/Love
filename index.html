@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf1ee">
+
+  <!-- Заголовок вкладки и превью ссылки в мессенджере.
+       Мессенджеры не выполняют JS, поэтому эти три строки меняются здесь, а не в script.js -->
+  <title>Для Мелек</title>
+  <meta property="og:title" content="Для Мелек">
+  <meta property="og:description" content="Тут кое-что про тебя">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c9566f' d='M12 21s-7.5-4.6-10-9.3C.3 8.4 2 4.5 5.8 4.5c2.2 0 3.9 1.2 6.2 3.6 2.3-2.4 4-3.6 6.2-3.6 3.8 0 5.5 3.9 3.8 7.2C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E">
+
+  <!-- Шрифты: Cormorant Garamond — заголовки, Manrope — текст. Оба с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Падающие сердечки (создаются в script.js) -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <!-- Все тексты подставляются из объекта CONTENT в начале script.js -->
+  <main>
+
+    <!-- 1. Первый экран -->
+    <section class="hero" id="hero">
+      <h1 class="hero__name" id="heroName"></h1>
+      <p class="hero__line" id="heroLine"></p>
+      <button class="btn btn--primary hero__btn" id="heroBtn" type="button"></button>
+    </section>
+
+    <!-- 2. Что я заметил -->
+    <section class="section" id="noticed">
+      <h2 class="section__title reveal" id="noticedTitle"></h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- 3. Моменты -->
+    <section class="section" id="moments">
+      <h2 class="section__title reveal" id="momentsTitle"></h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 4. Письмо -->
+    <section class="section section--letter" id="letter">
+      <h2 class="section__title reveal" id="letterTitle"></h2>
+      <button class="btn btn--ghost reveal" id="letterOpen" type="button"></button>
+      <div class="paper" id="paper" hidden>
+        <p class="paper__text"><span id="letterText"></span><span class="caret" id="caret" aria-hidden="true"></span></p>
+        <p class="paper__sign" id="letterSign" hidden></p>
+      </div>
+    </section>
+
+    <!-- 5. Финал -->
+    <section class="final" id="final">
+      <div class="final__inner">
+        <h2 class="final__question reveal" id="finalQuestion"></h2>
+
+        <div class="choices reveal" id="choices">
+          <button class="btn btn--light" id="yesBtn" type="button"></button>
+          <button class="btn btn--outline" id="noBtn" type="button"></button>
+        </div>
+        <p class="final__think" id="thinkMsg" hidden></p>
+
+        <div class="answer" id="answer" hidden>
+          <p class="answer__title" id="answerTitle"></p>
+          <p class="answer__text" id="answerText"></p>
+          <a class="btn btn--light" id="answerLink" hidden target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <noscript><p style="padding:24px;text-align:center">Включи JavaScript — тут кое-что для тебя.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
